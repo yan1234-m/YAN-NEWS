@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teams - Yan News</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* Search Bar */
+    .search-bar {
+      max-width: 400px;
+      margin: 0 auto 30px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-bar input[type="text"] {
+      flex-grow: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .search-bar button {
+      padding: 10px 15px;
+      background-color: #e60000;
+      border: none;
+      color: white;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .search-bar button:hover {
+      background-color: #b30000;
+    }
+
+    /* Teams Grid */
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .team-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .team-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .team-logo {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    .team-name {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .team-info {
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+  <button class="back-btn" onclick="history.back()">⬅ Back</button>
+<link rel="stylesheet" href="temsstyle.css">
+
+</head><header><div class="menu-container">
+    <button class="menu-toggle" onclick="toggleMenu()">☰ Menu</button>
+    <nav id="menu" class="menu">
+      <a href="yan_news.html">Home</a>
+      <a href="teams.html">Teams</a>
+      <a href="results.html">Results</a>
+    
+    </nav>
+  </div></header>
+<body>
+   <header>
+    <div class="menu-container">
+      <button class="menu-toggle" onclick="toggleMenu()">☰ Menu</button>
+      <nav id="menu" class="menu">
+        <a href="yan_news.html">Home</a>
+        <a href="teams.html">Sports</a>
+    
+      </nav>
+    </div>
+  </header>
+
+  <main style="margin-top: 70px; padding: 20px;">
+    <h1>RAYON SPORTS READY TO FACE YANGA ON RAYON DAY</h1>
+    <!-- Writer Profile -->
+    <section class="writer-profile">
+      <img src="yan.png" alt="Writer Photo" class="writer-img">
+      <div>
+        <h3>Written by: BIZIMANA Yannick</h3>
+        <p>Sports journalist & media manager passionate about East African football stories.</p>
+      </div>
+    </section>
+
+    <p>
+  <img src="rayon sports 1.jpg" alt="Rayon Sports vs Yanga" style="width:200px; float:right; margin: 0 0 10px 10px;">
+      On August 15, 2025, Amahoro Stadium will host a special, high-profile match between Rwanda’s Rayon Sports and Tanzania’s Young Africans SC (Yanga), as part of Rayon Day 2025 organized by Rayon Sports.
+    </p>
+    <p>
+      This match, set to bring together two historic clubs in East Africa, will also be an opportunity for football fans from both countries to see the new...signings of the “Gikundiro” and the “Wananchi,” who will be key players in continental competitions since both teams will represent their nations in Africa.
+
+<p>The organizers say the goal is to prepare well for African competitions by playing against established teams on the continent to assess their readiness in order to return Rayon Sports to the CAF Confederation Cup group stages.
+
+Rayon Sports is also preparing for their upcoming CAF Confederation Cup first preliminary round tie against Tanzania’s Singida Black Stars, as part of their journey to return to the group stages, which they last reached in 2019.
+
+</p><img src="young african 1.jpg" alt="young africans" style="width:200px; float:left ; margin: 0 0 10px;"><p>Fans are encouraged to purchase tickets early and get the official match-day outfit, as a large crowd is expected given the huge fan base both Rayon Sports and Yanga enjoy.
+
+<p>This Rayon Day is expected to be one of the most competitive and colorful football events of the year, offering fans a chance to reunite after the domestic league season ended, even though other competitions have continued.
+    </p></p>
+
+   
+  </main>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("active");
+    }
+  </script>
+
+  <script>
+    function filterTeams() {
+      const searchTerm = document.getElementById('teamSearch').value.toLowerCase();
+      const teams = document.getElementById('teamsGrid').getElementsByClassName('team-card');
+
+      for (let team of teams) {
+        const name = team.querySelector('.team-name').textContent.toLowerCase();
+        const info = team.querySelector('.team-info').textContent.toLowerCase();
+
+        if (name.includes(searchTerm) || info.includes(searchTerm)) {
+          team.style.display = '';
+        } else {
+          team.style.display = 'none';
+        }
+      }
+    }
+  </script>
+<footer>
+  <div class="footer-content">
+    <p>© 2025 Yan sports. All rights reserved.</p>
+    <div class="social-media">
+      <a href="https://facebook.com/profile.php?id=61556920670135" target="_blank" aria-label="Facebook" rel="noopener noreferrer">
+        <img src="facebook-icon.png" alt="Facebook" />
+      </a>
+      <a href="https://twitter.com/Yannickbiz10?t=iB4MHfXsulQaAPkYFfxOQA&s=09" target="_blank" aria-label="Twitter" rel="noopener noreferrer">
+        <img src="twitter-icon.png" alt="Twitter" />
+      </a>
+      <a href="https://instagram.com/yansports_1?igsh=MW14a2J6dTRqY3kzOA==" target="_blank" aria-label="Instagram" rel="noopener noreferrer">
+        <img src="instagram-icon.jpg" alt="Instagram" />
+      </a>
+      <a href="https://youtube.com/@yantvb?si=IhHuqyQKrJL7SCRS" target="_blank" aria-label="YouTube" rel="noopener noreferrer">
+        <img src="youtube-icon.png" alt="YouTube" />
+      </a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

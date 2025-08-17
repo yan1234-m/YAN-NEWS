@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dropdown Click Example</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+  }
+
+  nav {
+    background: #222;
+    padding: 10px;
+  }
+
+  .dropdown {
+    position: relative;
+    display: inline-block;
+  }
+
+  .dropbtn {
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+    padding: 8px 12px;
+    display: inline-block;
+  }
+
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background: white;
+    min-width: 180px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    padding: 10px;
+    border-radius: 5px;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+  }
+
+  .dropdown-content p {
+    margin: 8px 0;
+    color: black;
+  }
+
+  .dropdown-content a {
+    color: black;
+    text-decoration: none;
+  }
+
+  .dropdown-content a:hover {
+    text-decoration: underline;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="dropdown">
+    <a href="#" class="dropbtn" id="contactBtn">Contact ▼</a>
+    <div class="dropdown-content" id="contactDropdown">
+      <p>Email: <a href="mailto:contact@yannnews.com">contact@yannnews.com</a></p>
+      <p>Phone: <a href="tel:+250782235156">+250 782235156</a></p>
+    </div>
+  </div>
+</nav>
+
+<script>
+  const contactBtn = document.getElementById('contactBtn');
+  const contactDropdown = document.getElementById('contactDropdown');
+
+  contactBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    if (contactDropdown.style.display === 'block') {
+      contactDropdown.style.display = 'none';
+    } else {
+      contactDropdown.style.display = 'block';
+    }
+  });
+
+  document.addEventListener('click', function(event) {
+    if (!contactBtn.contains(event.target) && !contactDropdown.contains(event.target)) {
+      contactDropdown.style.display = 'none';
+    }
+  });
+</script>
+
+</body>
+</html>

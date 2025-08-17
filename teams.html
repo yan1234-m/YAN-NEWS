@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Teams - Yan News</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8f9fa;
+      margin: 0;
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* Search Bar */
+    .search-bar {
+      max-width: 400px;
+      margin: 0 auto 30px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .search-bar input[type="text"] {
+      flex-grow: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    .search-bar button {
+      padding: 10px 15px;
+      background-color: #e60000;
+      border: none;
+      color: white;
+      font-weight: bold;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .search-bar button:hover {
+      background-color: #b30000;
+    }
+
+    /* Teams Grid */
+    .teams-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .team-card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .team-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .team-logo {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    .team-name {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .team-info {
+      font-size: 0.9rem;
+      color: #666;
+    }
+  </style>
+  <button class="back-btn" onclick="history.back()">⬅ Back</button>
+<link rel="stylesheet" href="temsstyle.css">
+
+</head><header><div class="menu-container">
+    <button class="menu-toggle" onclick="toggleMenu()">☰ Menu</button>
+    <nav id="menu" class="menu">
+      <a href="yan_news.html">Home</a>
+      <a href="teams.html">Teams</a>
+      <a href="results.html">Results</a>
+    
+    </nav>
+  </div></header>
+<body>
+
+  <h1>Teams -Yansports</h1>
+
+  <div class="search-bar">
+    <input type="text" id="teamSearch" placeholder="Search teams..." onkeyup="filterTeams()" />
+    <button onclick="document.getElementById('teamSearch').value=''; filterTeams();">Clear</button>
+  </div>
+
+  <div class="teams-grid" id="teamsGrid">
+
+    <a href="team-profile.html?team=rayon-sports" class="team-card">
+      <img src="rayon sports logo.jpg" alt="Rayon Sports Logo" class="team-logo" />
+      <div class="team-name">Rayon Sports</div>
+      <div class="team-info">Rwanda Premier League</div>
+    </a>
+
+    <a href="team-profile.html?team=APR FC" class="team-card">
+      <img src="apr fc logo.jpg" alt="Apr  FC Logo" class="team-logo" />
+      <div class="team-name">APR FC</div>
+      <div class="team-info">Rwanda Premier League</div>
+    </a>
+
+    <a href="team-profile.html?team=Young Africaine" class="team-card">
+      <img src="Young African logo.jpg" alt="young Africans Rebel Logo" class="team-logo" />
+      <div class="team-name">Young Africans</div>
+      <div class="team-info">Second Division</div>
+    </a>
+
+    <!-- Add more team cards as needed -->
+
+  </div>
+
+  <script>
+    function filterTeams() {
+      const searchTerm = document.getElementById('teamSearch').value.toLowerCase();
+      const teams = document.getElementById('teamsGrid').getElementsByClassName('team-card');
+
+      for (let team of teams) {
+        const name = team.querySelector('.team-name').textContent.toLowerCase();
+        const info = team.querySelector('.team-info').textContent.toLowerCase();
+
+        if (name.includes(searchTerm) || info.includes(searchTerm)) {
+          team.style.display = '';
+        } else {
+          team.style.display = 'none';
+        }
+      }
+    }
+  </script>
+<footer>
+  <div class="footer-content">
+    <p>© 2025 Yan sports. All rights reserved.</p>
+    <div class="social-media">
+      <a href="https://facebook.com/profile.php?id=61556920670135" target="_blank" aria-label="Facebook" rel="noopener noreferrer">
+        <img src="facebook-icon.png" alt="Facebook" />
+      </a>
+      <a href="https://twitter.com/Yannickbiz10?t=iB4MHfXsulQaAPkYFfxOQA&s=09" target="_blank" aria-label="Twitter" rel="noopener noreferrer">
+        <img src="twitter-icon.png" alt="Twitter" />
+      </a>
+      <a href="https://instagram.com/yansports_1?igsh=MW14a2J6dTRqY3kzOA==" target="_blank" aria-label="Instagram" rel="noopener noreferrer">
+        <img src="instagram-icon.jpg" alt="Instagram" />
+      </a>
+      <a href="https://youtube.com/@yantvb?si=IhHuqyQKrJL7SCRS" target="_blank" aria-label="YouTube" rel="noopener noreferrer">
+        <img src="youtube-icon.png" alt="YouTube" />
+      </a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>yansports </title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Advertising banner */
+    .advertising {
+      background-color: #ffcc00;
+      color: #333;
+      text-align: center;
+      padding: 15px;
+      font-weight: bold;
+      font-size: 1.2em;
+    }
+
+    /* Navigation menu */
+    nav {
+      background-color: #007bff;
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-weight: bold;
+      font-size: 1.1em;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffcc00;
+    }
+
+    /* Main content area */
+    main {
+      padding: 20px;
+      text-align: center;
+    }
+  </style>
+ <link rel="stylesheet" href="styles.css"> 
+ <button class="back-btn" onclick="history.back()">⬅ Back</button>
+
+</head>
+<body>
+
+
+  <!-- Advertising banner -->
+  <div class="advertising">
+    🔥 Advertising here 🔥
+  </div>
+
+  <!-- Navigation menu -->
+  <nav>
+    <a href="yan_news.html">Home</a>
+    <a href="teams.html">Teams</a>
+    <a href="#">Fixtures</a>
+    <div class="dropdown">
+  <a href="#" class="dropbtn" id="resultsBtn">Results </a>
+  <div class="dropdown-content" id="resultsDropdown">
+    <a href="rpl-results.html">Rwanda Premier League</a>
+    <a href="caf-results.html">CAF Champions League</a>
+    <a href="friendly-results.html">Friendly Matches</a>
+  </div>
+</div>
+
+    <div class="dropdown">
+    <a href="#" class="dropbtn" id="contactBtn">Contact ▼</a>
+    <div class="dropdown-content" id="contactDropdown">
+      <p>Email: <a href="mailto:contact@yansports.com">contact@yansports.com</a></p>
+      <p>Phone: <a href="tel:+250782235156">+250 782235156</a></p>
+    </div>
+  </div>
+
+     <!-- Search Form -->
+    <form class="search-form" action="search.html" method="GET">
+      <input type="text" name="q" placeholder="Search news..." required>
+      <button type="submit">🔍</button>
+    </form>
+  </nav>
+
+  <!-- Breaking News -->
+<a href="breaking-news.html" style="text-decoration: none; color: inherit;">
+  <section class="breaking-news">
+    <h2>Breaking News</h2>
+    <p>Rayon Sports to host Young Africans on Rayon Day...</p>
+  </section>
+</a>
+
+
+  <!-- Main Content Area -->
+  <main>
+    <section class="main-news">
+      <!-- News 1 -->
+      <article>
+        <img src="cafchampiosleaguelogo.jpg" alt="caf champions draw">
+        <h2>caf champions league draw</h2>
+        <p>fans complicated by caf about how draw happen</p>
+        <a href="#">Read more</a>
+      </article>
+      <!-- News 2 -->
+    <article>
+      <img src="rayon sports logo.jpg" alt="Rayon Sports">
+      <h2>Rayon Sports Prepares for Rayon Day</h2>
+      <p>Rayon Sports to host Young Africans in a friendly match.</p>
+      <a href="#">Read more</a>
+    </article>
+      <!--news 3 -->
+    <artcle>
+      <img src="apr fc logo.jpg" alt="APR FC">
+      <h2>APR FC to host power dynamos</h2>
+      <p>APR FC to host power dynamos on 17 august 2025</p>
+      <a href="#">read more</a>
+    </article>
+    </section>
+
+    <aside class="sidebar">
+  <h3>Latest Updates</h3>
+
+  <div class="update-card">
+    <a href="sports-policy.html">
+      <img src="tanzania national team.jpg" alt="taifer stars">
+      <p>tanzania national teams become the first team to advance into knockout stage</p>
+    </a>
+  </div>
+
+  <div class="update-card">
+    <a href="amavubi-afcon.html">
+      <img src="amavubi.jpg" alt="Amavubi AFCON">
+      <p>Amavubi prepare for AFCON qualifiers</p>
+    </a>
+  </div>
+
+  <div class="update-card">
+    <a href="rpl-results.html">
+      <img src="rwanda-premier-league.jpg" alt="Rwanda Premier League">
+      <p>Rwanda Premier League results</p>
+    </a>
+  </div>
+</aside>
+
+  </main>
+
+<footer>
+  <div class="footer-content">
+    <p>© 2025 Yan sports. All rights reserved.</p>
+    <div class="social-media">
+      <a href="https://facebook.com/profile.php?id=61556920670135" target="_blank" aria-label="Facebook" rel="noopener noreferrer">
+        <img src="facebook-icon.png" alt="Facebook" />
+      </a>
+      <a href="https://twitter.com/Yannickbiz10?t=iB4MHfXsulQaAPkYFfxOQA&s=09" target="_blank" aria-label="Twitter" rel="noopener noreferrer">
+        <img src="twitter-icon.png" alt="Twitter" />
+      </a>
+      <a href="https://instagram.com/yansports_1?igsh=MW14a2J6dTRqY3kzOA==" target="_blank" aria-label="Instagram" rel="noopener noreferrer">
+        <img src="instagram-icon.jpg" alt="Instagram" />
+      </a>
+      <a href="https://youtube.com/@yantvb?si=IhHuqyQKrJL7SCRS" target="_blank" aria-label="YouTube" rel="noopener noreferrer">
+        <img src="youtube-icon.png" alt="YouTube" />
+      </a>
+    </div>
+  </div>
+</footer>
+<script>
+  const contactBtn = document.getElementById('contactBtn');
+  const contactDropdown = document.getElementById('contactDropdown');
+
+  contactBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    if (contactDropdown.style.display === 'block') {
+      contactDropdown.style.display = 'none';
+    } else {
+      contactDropdown.style.display = 'block';
+    }
+  });
+
+  document.addEventListener('click', function(event) {
+    if (!contactBtn.contains(event.target) && !contactDropdown.contains(event.target)) {
+      contactDropdown.style.display = 'none';
+    }
+  });
+</script>
+
+
+
+</body>
+</html>
+
